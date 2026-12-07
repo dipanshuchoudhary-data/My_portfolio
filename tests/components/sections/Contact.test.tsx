@@ -36,12 +36,12 @@ describe("<Contact />", () => {
     expect(link).toHaveAttribute("href", `mailto:${personalInfo.email}`);
   });
 
-  it("renders the resume download link", () => {
+  it("opens the resume from its shared Drive link", () => {
     render(<Contact />);
-    expect(screen.getByRole("link", { name: /resume/i })).toHaveAttribute(
-      "href",
-      resumeHref,
-    );
+    const link = screen.getByRole("link", { name: /resume/i });
+    expect(link).toHaveAttribute("href", resumeHref);
+    expect(link).toHaveAttribute("target", "_blank");
+    expect(link).not.toHaveAttribute("download");
   });
 
   it("renders all social links from constants", () => {
