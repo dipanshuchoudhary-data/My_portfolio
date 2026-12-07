@@ -50,7 +50,9 @@ describe("<About />", () => {
 
   it("renders all stats", () => {
     const { container } = render(<About />);
-    const stats = Array.from(container.querySelectorAll(".about-stats div"));
+    const stats = Array.from(
+      container.querySelectorAll<HTMLDivElement>(".about-stats div"),
+    );
 
     expect(stats).toHaveLength(personalInfo.stats.length);
     personalInfo.stats.forEach((stat, index) => {
