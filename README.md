@@ -70,7 +70,7 @@ Without these set, the API endpoint returns 502 and the form gracefully falls ba
 src/
 ├── app/            # Pages, layout, SEO, providers
 ├── components/
-│   ├── layout/     # Navigation, Footer, CustomCursor, Preloader
+│   ├── layout/     # Navigation, CustomCursor, Preloader
 │   ├── sections/   # Hero, About, Projects, Skills, Contact
 │   ├── three/      # Galaxy, StarField, SolarSystem, ScrollCamera
 │   └── ui/         # GlassCard, ScrollReveal, GradientText, MagneticButton
