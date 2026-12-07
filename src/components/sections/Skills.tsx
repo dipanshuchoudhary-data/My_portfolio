@@ -2,16 +2,17 @@
 
 import { useRef } from "react";
 import { useGSAP } from "@gsap/react";
-import { gsap } from "@/lib/gsap-config";
+import { gsap, ScrollTrigger } from "@/lib/gsap-config";
 import { skillCategories } from "@/lib/constants";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import SkillOrbit from "./SkillOrbit";
 
 const TOTAL = skillCategories.length;
-const HOLD = 1.15;
-const SPAN = TOTAL + HOLD;
+const HOLD = 0.4;
+const SPAN = TOTAL - 1 + HOLD;
 const STEPS = TOTAL - 1;
 const LEAD = 0.42;
+const PIN_VIEWPORTS = Math.max(TOTAL * 0.55 - 1, 1);
 
 export default function Skills() {
   const root = useRef<HTMLDivElement>(null);
@@ -19,6 +20,7 @@ export default function Skills() {
   const pointerRef = useRef({ x: 0, y: 0 });
   const reduce = useMediaQuery("(prefers-reduced-motion: reduce)");
   const canChoreograph = useMediaQuery("(min-width: 1200px)");
+  const timelineKey = `${canChoreograph}:${skillCategories.length}`;
 
   useGSAP(
     () => {
@@ -123,7 +125,7 @@ export default function Skills() {
         scrollTrigger: {
           trigger: rootEl,
           start: "top top",
-          end: () => `+=${Math.round(window.innerHeight * 6.4)}`,
+          end: () => `+=${Math.round(window.innerHeight * PIN_VIEWPORTS)}`,
           pin: ".skills-pin",
           pinSpacing: true,
           // 0 still turns on ScrollTrigger sorting. This pin is created after
@@ -163,6 +165,7 @@ export default function Skills() {
       tl.to(".skill-orbit", { y: 16, duration: SPAN, ease: "none" }, 0);
       tl.to(".skills-mark", { y: 26, duration: SPAN, ease: "none" }, 0);
       place(0);
+      ScrollTrigger.refresh();
 
       const onMove = (event: PointerEvent) => {
         const rect = rootEl.getBoundingClientRect();
@@ -179,7 +182,7 @@ export default function Skills() {
         rootEl.removeEventListener("pointermove", onMove);
       };
     },
-    { scope: root, dependencies: [reduce, canChoreograph], revertOnUpdate: true },
+    { scope: root, dependencies: [reduce, timelineKey], revertOnUpdate: true },
   );
 
   return (
@@ -203,8 +206,7 @@ export default function Skills() {
             <p className="skills-formula">Tools × Systems × Ideas × Impact</p>
             <span className="skills-rule" />
             <p className="skills-lead">
-              A stack for AI systems, LLM applications, and agentic workflows, and for the
-              backend services and full-stack products around them.
+              Core tools for full-stack products, applied AI, and business workflow automation.
             </p>
             <p className="skills-hint">
               <span>↓</span> Scroll to explore

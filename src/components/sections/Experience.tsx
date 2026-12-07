@@ -7,9 +7,9 @@ import { experience, personalInfo } from "@/lib/constants";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
 const metrics = [
-  { value: "5", unit: "", label: "Months experience" },
-  { value: "2", unit: "", label: "Teams" },
-  { value: personalInfo.stats[0]?.value ?? "7", unit: "", label: "Projects built" },
+  { value: "2", unit: "", label: "Internships" },
+  { value: personalInfo.stats[0]?.value ?? "4", unit: "", label: "Projects built" },
+  { value: personalInfo.stats[3]?.value ?? "2", unit: "", label: "Awards" },
   { value: "∞", unit: "", label: "More to build" },
 ];
 
@@ -99,8 +99,8 @@ export default function Experience() {
           <p className="exp-formula">Ideas → Systems → Products → Impact</p>
           <span className="exp-formula-rule" />
           <p className="exp-lead">
-            A journey through the work, problems, and teams that have shaped my growth as an
-            AI engineer.
+            Work across software engineering, applied AI, and the product workflows behind
+            useful systems.
           </p>
         </div>
         <p className="exp-mark" aria-hidden="true">
@@ -131,7 +131,7 @@ export default function Experience() {
                 {entry.role}
                 <span>
                   {entry.org}
-                  <em>{entry.place}</em>
+                  {entry.place && <em>{entry.place}</em>}
                 </span>
               </h3>
               <ul>

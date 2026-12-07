@@ -6,7 +6,7 @@ import { gsap } from "@/lib/gsap-config";
 import { personalInfo } from "@/lib/constants";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 
-const statement = ["Systems that stay up", "when the model is wrong."];
+const statement = ["Software built for", "real work and real needs."];
 
 export default function About() {
   const root = useRef<HTMLDivElement>(null);

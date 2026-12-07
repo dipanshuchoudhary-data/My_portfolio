@@ -1,9 +1,8 @@
 import Navigation from "@/components/layout/Navigation";
 import CustomCursor from "@/components/layout/CustomCursor";
-import Footer from "@/components/layout/Footer";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
-import { ProjectsHeader, ProjectDetail } from "@/components/sections/Projects";
+import { MoreProjects, ProjectsHeader, ProjectDetail } from "@/components/sections/Projects";
 import ProjectSnapZone from "@/components/sections/ProjectSnapZone";
 import Skills from "@/components/sections/Skills";
 import Experience from "@/components/sections/Experience";
@@ -28,7 +27,7 @@ export default function Home() {
         </section>
 
         <div className="project-journey">
-          <section id="projects" aria-label="Featured projects" className="project-stage">
+          <section id="projects" aria-label="Top highlighted projects" className="project-stage">
             <ProjectsHeader />
           </section>
 
@@ -41,14 +40,20 @@ export default function Home() {
               <ProjectDetail index={1} />
             </section>
             <div className="project-break" aria-hidden="true" />
-            <section id="project-2" aria-label="Project: Maantra" className="project-panel">
+            <section id="project-2" aria-label="Project: FromNear AI Employee" className="project-panel">
               <ProjectDetail index={2} />
             </section>
             <div className="project-break" aria-hidden="true" />
-            <section id="project-3" aria-label="Project: MemoGraph" className="project-panel">
+            <section id="project-3" aria-label="Project: GharPayy" className="project-panel">
               <ProjectDetail index={3} />
             </section>
+            <div className="project-break" aria-hidden="true" />
+            <section id="project-4" aria-label="Project: MemoGraph" className="project-panel">
+              <ProjectDetail index={4} />
+            </section>
           </ProjectSnapZone>
+
+          <MoreProjects />
         </div>
 
         <section id="skills" aria-label="Technical skills" className="paper-section">
@@ -65,7 +70,6 @@ export default function Home() {
 
         <section id="contact" aria-label="Contact" className="paper-section">
           <Contact />
-          <Footer />
         </section>
       </main>
 

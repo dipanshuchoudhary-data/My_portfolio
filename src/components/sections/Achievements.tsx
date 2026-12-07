@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Image from "next/image";
 import { useGSAP } from "@gsap/react";
 import { gsap, ScrollTrigger } from "@/lib/gsap-config";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
@@ -17,6 +18,14 @@ const awards = [
     plate: ["Microsoft", "×", "Kyndryl", "AI Innovation", "2026", "Winner"],
     aside: ["Technology", "People", "Ideas", "Impact"],
     scribble: ["Big problems.", "Brighter solutions."],
+    image: {
+      src: "/images/ai-innovation-2026-award.png",
+      alt: "AI Innovation 2026 winner trophy from Kyndryl and Microsoft",
+      caption: "AI Innovation 2026 · Winner",
+      width: 600,
+      height: 802,
+      fit: "contain",
+    },
   },
   {
     year: "2026",
@@ -29,6 +38,14 @@ const awards = [
     plate: ["Clean Coder", "Award", "2026", "Google"],
     aside: ["Discipline", "Craft", "Consistency", "Growth"],
     scribble: ["Write", "Build", "Improve", "Repeat"],
+    image: {
+      src: "/images/google-promptwars-event.png",
+      alt: "Participants at a Google for Developers PromptWars event",
+      caption: "Google for Developers · PromptWars",
+      width: 1011,
+      height: 757,
+      fit: "cover",
+    },
   },
 ];
 
@@ -158,11 +175,26 @@ export default function Achievements() {
             <div className="award-plate-shift">
               <div className="award-plate-lime" />
               <div className="award-plate-back" />
-              <div className="award-plate-card">
-                {award.plate.map((line) => (
-                  <span key={line}>{line}</span>
-                ))}
-              </div>
+              {award.image ? (
+                <div
+                  className={`award-photo-card${award.image.fit === "contain" ? " is-contained" : ""}`}
+                >
+                  <Image
+                    src={award.image.src}
+                    alt={award.image.alt}
+                    width={award.image.width}
+                    height={award.image.height}
+                    sizes="(max-width: 900px) 280px, 240px"
+                  />
+                  <span className="award-photo-caption">{award.image.caption}</span>
+                </div>
+              ) : (
+                <div className="award-plate-card">
+                  {award.plate.map((line) => (
+                    <span key={line}>{line}</span>
+                  ))}
+                </div>
+              )}
             </div>
           </figure>
           <div className="award-notes" aria-hidden="true">

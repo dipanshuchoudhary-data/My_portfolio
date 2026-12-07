@@ -58,8 +58,8 @@ export default function Contact() {
           </a>
           <p className="ed-kicker contact-where">{personalInfo.location}</p>
           <div className="contact-meta">
-            <a href={resumeHref} download>
-              Resume
+            <a href={resumeHref} target="_blank" rel="noopener noreferrer">
+              Resume ↗
             </a>
             {personalInfo.socials.map((social) => {
               const Icon = iconMap[social.icon] || Mail;

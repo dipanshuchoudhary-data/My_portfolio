@@ -14,6 +14,16 @@ vi.mock("@/lib/gsap-config", () => ({
 afterEach(() => vi.restoreAllMocks());
 
 describe("<Skills />", () => {
+  it("keeps the animated skill sequence to six focused categories", () => {
+    const skillNames = skillCategories.flatMap((category) =>
+      category.skills.map((skill) => skill.name),
+    );
+
+    expect(skillCategories).toHaveLength(6);
+    expect(skillNames).not.toContain("WebRTC");
+    expect(skillNames).not.toContain("Real-Time Audio Streaming");
+  });
+
   it("renders the section heading", () => {
     render(<Skills />);
     expect(

@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { fireEvent, render, screen } from "@testing-library/react";
 import Hero from "@/components/sections/Hero";
-import { personalInfo } from "@/lib/constants";
+import { personalInfo, resumeHref } from "@/lib/constants";
 
 const scrollToMock = vi.fn();
 vi.mock("lenis/react", () => ({
@@ -17,6 +17,7 @@ vi.mock("@/lib/gsap-config", () => ({
     timeline: () => {
       const tl = {
         from: () => tl,
+        to: () => tl,
       };
       return tl;
     },
@@ -49,7 +50,20 @@ describe("<Hero />", () => {
 
   it("shows the hero role", () => {
     render(<Hero />);
-    expect(screen.getByText("AI/ML & Full-Stack Engineer")).toBeInTheDocument();
+    expect(screen.getByText("Full-Stack, Backend & Applied AI Engineer")).toBeInTheDocument();
+  });
+
+  it("shows the updated highlighted-project count", () => {
+    render(<Hero />);
+    expect(screen.getByText("Highlighted Projects")).toBeInTheDocument();
+    expect(screen.getByText("05")).toBeInTheDocument();
+  });
+
+  it("opens the resume from its shared Drive link", () => {
+    render(<Hero />);
+    const link = screen.getByRole("link", { name: /resume/i });
+    expect(link).toHaveAttribute("href", resumeHref);
+    expect(link).toHaveAttribute("target", "_blank");
   });
 
   it("scrolls to #projects when 'View systems' is clicked", () => {
@@ -63,5 +77,15 @@ describe("<Hero />", () => {
   it("renders the portrait", () => {
     render(<Hero />);
     expect(screen.getByRole("img", { name: personalInfo.name })).toBeInTheDocument();
+  });
+
+  it("includes the second portrait as a decorative layer", () => {
+    const { container } = render(<Hero />);
+    const secondaryLayer = container.querySelector(".intro-photo-layer-secondary");
+    const secondPortrait = secondaryLayer?.querySelector("img");
+
+    expect(secondaryLayer).toHaveAttribute("aria-hidden", "true");
+    expect(secondPortrait).toHaveAttribute("alt", "");
+    expect(secondPortrait?.getAttribute("src")).toContain("hero-google-visit.png");
   });
 });

@@ -12,8 +12,7 @@ export const metadata: Metadata = {
     default: `${personalInfo.name} | ${personalInfo.title}`,
     template: `%s | ${personalInfo.name}`,
   },
-  description:
-    "Software Engineer specializing in AI/ML and backend systems, building production applications across LLMs, RAG, agentic workflows, and real-time APIs.",
+  description: personalInfo.bio,
   keywords: [
     "portfolio",
     "software engineer",
