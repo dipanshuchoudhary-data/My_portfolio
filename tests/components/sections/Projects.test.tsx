@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import { ProjectsHeader, ProjectDetail } from "@/components/sections/Projects";
-import { projects } from "@/lib/constants";
+import { render, screen, within } from "@testing-library/react";
+import { MoreProjects, ProjectsHeader, ProjectDetail } from "@/components/sections/Projects";
+import { additionalProjects, personalInfo, projects } from "@/lib/constants";
 
 vi.mock("@gsap/react", () => ({
   useGSAP: (cb: () => void) => cb(),
@@ -14,15 +14,50 @@ vi.mock("@/lib/gsap-config", () => ({
 afterEach(() => vi.restoreAllMocks());
 
 describe("<ProjectsHeader />", () => {
-  it("renders the 'Featured Projects' heading", () => {
+  it("renders the 'Top highlighted projects' heading", () => {
     render(<ProjectsHeader />);
     expect(
-      screen.getByRole("heading", { level: 2, name: /featured projects/i }),
+      screen.getByRole("heading", { level: 2, name: /top highlighted projects/i }),
     ).toBeInTheDocument();
   });
 });
 
+describe("<MoreProjects />", () => {
+  it("renders the additional project directory and the 15+ project count", () => {
+    render(<MoreProjects />);
+    expect(screen.getAllByRole("article")).toHaveLength(additionalProjects.length);
+    for (const project of additionalProjects) {
+      expect(screen.getByRole("link", { name: project.title })).toHaveAttribute(
+        "href",
+        project.githubUrl,
+      );
+    }
+    expect(
+      personalInfo.stats.find((stat) => stat.label === "Projects Built")?.value,
+    ).toBe("15+");
+  });
+});
+
 describe("<ProjectDetail />", () => {
+  it("formats project highlights as labeled details", () => {
+    render(<ProjectDetail index={0} />);
+    const highlights = screen.getByRole("list", { name: "Quizzer highlights" });
+    expect(within(highlights).getByText("API architecture").tagName).toBe("STRONG");
+    expect(
+      within(highlights).getByText(/Designed approximately 200 REST APIs/).tagName,
+    ).toBe("SPAN");
+  });
+
+  it("renders MemoGraph as the fifth highlighted project", () => {
+    render(<ProjectDetail index={4} />);
+    expect(screen.getByRole("heading", { level: 3, name: "MemoGraph" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /github repo link/i })).toHaveAttribute(
+      "href",
+      "https://github.com/dipanshuchoudhary-data/MemoGraph",
+    );
+    expect(additionalProjects.some((project) => project.id === "memograph")).toBe(false);
+  });
+
   it("renders nothing for an out-of-range index", () => {
     const { container } = render(<ProjectDetail index={999} />);
     expect(container.firstChild).toBeNull();
