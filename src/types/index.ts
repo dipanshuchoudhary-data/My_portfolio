@@ -8,18 +8,25 @@ export interface Project {
   architecture?: string;
   outcome?: string;
   technologies: string[];
-  image: string;
+  image?: string;
+  imageAlt?: string;
+  highlights?: ProjectHighlight[];
   demoUrl?: string;
   githubUrl?: string;
   hasDemo?: boolean;
   featured?: boolean;
 }
 
+export interface ProjectHighlight {
+  label: string;
+  detail: string;
+}
+
 export interface ExperienceEntry {
   period: string;
   role: string;
   org: string;
-  place: string;
+  place?: string;
   points: string[];
 }
 
