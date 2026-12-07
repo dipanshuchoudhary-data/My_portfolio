@@ -26,7 +26,7 @@ tests/
 │   └── contact.test.ts      # email + rate-limit mocked
 └── components/
     ├── ui/                 # Pure presentational
-    ├── layout/             # Navigation, Footer, CustomCursor, Preloader, CanvasErrorBoundary
+    ├── layout/             # Navigation, CustomCursor, Preloader, CanvasErrorBoundary
     └── sections/           # Hero, About, Projects, Skills, Contact, ContactForm
 ```
 
@@ -85,7 +85,7 @@ vi.mock("@/lib/gsap-config", () => ({
 
 ### Mocking Lenis
 
-Components using `useLenis` (Hero, Navigation, Footer):
+Components using `useLenis` (Hero, Navigation):
 
 ```ts
 const scrollToMock = vi.fn();
