@@ -12,9 +12,7 @@ const CX = 30, CY = 0, CZ = 0;
 const SUN_POS = new THREE.Vector3(CX, CY, CZ);
 
 // Shared planet positions — read by ScrollCamera to follow planets
-export const planetPositions: THREE.Vector3[] = [
-  new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3(),
-];
+export const planetPositions = projects.map(() => new THREE.Vector3());
 
 // ===================== EARTH SHADER =====================
 const earthVert = /* glsl */ `
@@ -100,6 +98,7 @@ const PLANET_CONFIGS: PlanetConfig[] = [
   { orbitRadius: 10, orbitSpeed: 0.06, size: 1.0, texture: "/textures/2k_mars.webp", atmosphere: "#ff8844", twilight: "#cc4400", tilt: 0.44, hasRing: false, isEarth: false },
   { orbitRadius: 15, orbitSpeed: 0.035, size: 1.8, texture: "/textures/2k_jupiter.webp", atmosphere: "#ddbb77", twilight: "#aa7744", tilt: 0.05, hasRing: false, isEarth: false },
   { orbitRadius: 20, orbitSpeed: 0.02, size: 1.4, texture: "/textures/2k_saturn.webp", atmosphere: "#eedd88", twilight: "#aa8833", tilt: 0.47, hasRing: true, isEarth: false },
+  { orbitRadius: 25, orbitSpeed: 0.014, size: 1.15, texture: "/textures/2k_saturn.webp", atmosphere: "#9bb6d7", twilight: "#657fa8", tilt: 0.18, hasRing: false, isEarth: false },
 ];
 
 // ===================== SUN CORONA SHADER =====================
