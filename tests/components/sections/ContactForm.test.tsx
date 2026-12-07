@@ -55,7 +55,7 @@ describe("<ContactForm />", () => {
     await user.click(screen.getByRole("button", { name: /send by email/i }));
 
     expect(await screen.findByText(/your email app is opening/i)).toBeInTheDocument();
-    expect(opened[0]).toMatch(/^mailto:DipanshuChoudhary109@gmail.com\?/);
+    expect(opened[0]).toMatch(/^mailto:dipanshuchoudhary109@gmail\.com\?/);
     const href = decodeURIComponent(opened[0]);
     expect(href).toContain(VALID.name);
     expect(href).toContain(VALID.email);
