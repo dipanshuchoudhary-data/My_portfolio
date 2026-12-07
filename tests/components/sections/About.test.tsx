@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import About from "@/components/sections/About";
 import { personalInfo } from "@/lib/constants";
 
@@ -49,10 +49,13 @@ describe("<About />", () => {
   });
 
   it("renders all stats", () => {
-    render(<About />);
-    for (const stat of personalInfo.stats) {
-      expect(screen.getByText(stat.value)).toBeInTheDocument();
-      expect(screen.getByText(stat.label)).toBeInTheDocument();
-    }
+    const { container } = render(<About />);
+    const stats = Array.from(container.querySelectorAll(".about-stats div"));
+
+    expect(stats).toHaveLength(personalInfo.stats.length);
+    personalInfo.stats.forEach((stat, index) => {
+      expect(within(stats[index]).getByText(stat.value)).toBeInTheDocument();
+      expect(within(stats[index]).getByText(stat.label)).toBeInTheDocument();
+    });
   });
 });
